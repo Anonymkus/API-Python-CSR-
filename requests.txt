@@ -1,0 +1,25 @@
+Запуск:
+uvicorn app.main:app --reload
+
+Создание юзера:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/users/" ` -Method POST ` -Headers @{ "Content-Type" = "application/json" } ` -Body '{"login":"qwerty","password":"12345","role":"guest"}'
+
+Создание профиля юзера:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/profiles/" ` -Method POST ` -Headers @{ "Content-Type" = "application/json" } ` -Body '{"user_id":2,"full_name":"Петр Петрович Петров","age":20,"birth_date":"2005-05-15"}'
+
+Создание аватара юзера:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/avatars/" ` -Method POST ` -Headers @{ "Content-Type" = "application/json" } ` -Body '{"user_id":2,"image_url":"https://www.google.com/url?sa=i&url=https%3A%2F%2Fse.pinterest.com%2Fpin%2F224828206392660789%2F&psig=AOvVaw1C-KTkfK3g-8z_g0yOLsAu&ust=1757330192751000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCJjy1KPDxo8DFQAAAAAdAAAAABA1"}'
+
+Просмотр всех юзеров:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/users/" ` -Method GET
+
+Просмотр юзера по логину:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/users/default" -Method GET
+
+Просмотр профиля по ID:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/profiles/1" -Method GET
+
+Просмотр аватара по ID:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/avatars/1" -Method GET
+
+
